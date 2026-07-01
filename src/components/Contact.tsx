@@ -45,7 +45,7 @@ export function Contact() {
             <ContactRow icon={MapPin} label="Location" value="Manila, Philippines" />
           </div>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
