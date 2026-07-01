@@ -6,7 +6,7 @@ import { Reveal } from "./Reveal";
 export function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
-      <div className="card-elevated relative overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-14">
+      <Reveal className="card-elevated relative overflow-hidden rounded-3xl border border-border bg-card p-8 md:p-14">
         <div className="bg-glow pointer-events-none absolute inset-0" />
         <div className="relative grid gap-10 md:grid-cols-2 md:items-center">
           <div>
