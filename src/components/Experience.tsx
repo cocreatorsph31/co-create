@@ -35,27 +35,28 @@ export function Experience() {
       className="scroll-mt-24 border-y border-border bg-card/30 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Experience" title="Where I've made an impact" />
+        <Reveal>
+          <SectionHeading eyebrow="Experience" title="Where I've made an impact" />
+        </Reveal>
 
         <div className="mt-12 space-y-6">
-          {experience.map((job) => (
-            <div
-              key={job.role}
-              className="relative rounded-2xl border border-border bg-card p-6 md:p-8"
-            >
-              <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
-                <h3 className="text-xl font-semibold">{job.role}</h3>
-                <span className="text-sm font-medium text-primary">{job.company}</span>
+          {experience.map((job, i) => (
+            <Reveal key={job.role} delay={i * 100}>
+              <div className="relative rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 md:p-8">
+                <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
+                  <h3 className="text-xl font-semibold">{job.role}</h3>
+                  <span className="text-sm font-medium text-primary">{job.company}</span>
+                </div>
+                <ul className="mt-5 grid gap-3 md:grid-cols-2">
+                  {job.points.map((p) => (
+                    <li key={p} className="flex gap-3 text-sm text-muted-foreground">
+                      <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+                      <span className="leading-relaxed">{p}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="mt-5 grid gap-3 md:grid-cols-2">
-                {job.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-sm text-muted-foreground">
-                    <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
-                    <span className="leading-relaxed">{p}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
