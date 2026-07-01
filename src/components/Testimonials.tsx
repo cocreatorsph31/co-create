@@ -1,5 +1,6 @@
 import { Quote } from "lucide-react";
 import { SectionHeading } from "./Services";
+import { Reveal } from "./Reveal";
 
 const testimonials = [
   {
@@ -29,23 +30,24 @@ export function Testimonials() {
       className="scroll-mt-24 border-y border-border bg-card/30 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <SectionHeading eyebrow="Testimonials" title="What clients say" />
+        <Reveal>
+          <SectionHeading eyebrow="Testimonials" title="What clients say" />
+        </Reveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <figure
-              key={t.name}
-              className="card-elevated flex flex-col rounded-2xl border border-border bg-card p-6"
-            >
-              <Quote className="size-8 text-primary/60" />
-              <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground/90">
-                "{t.quote}"
-              </blockquote>
-              <figcaption className="mt-6 border-t border-border pt-4">
-                <div className="font-semibold">{t.name}</div>
-                <div className="text-sm text-muted-foreground">{t.role}</div>
-              </figcaption>
-            </figure>
+          {testimonials.map((t, i) => (
+            <Reveal key={t.name} delay={i * 80}>
+              <figure className="card-elevated flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 motion-safe:active:scale-[0.98]">
+                <Quote className="size-8 text-primary/60" />
+                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground/90">
+                  "{t.quote}"
+                </blockquote>
+                <figcaption className="mt-6 border-t border-border pt-4">
+                  <div className="font-semibold">{t.name}</div>
+                  <div className="text-sm text-muted-foreground">{t.role}</div>
+                </figcaption>
+              </figure>
+            </Reveal>
           ))}
         </div>
       </div>

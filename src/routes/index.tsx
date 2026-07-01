@@ -7,6 +7,8 @@ import { Experience } from "@/components/Experience";
 import { Work } from "@/components/Work";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact, Footer } from "@/components/Contact";
+import { CursorGlow } from "@/components/CursorGlow";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -14,18 +16,23 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <div className="min-h-screen bg-background">
-      <Navbar />
-      <main>
-        <Hero />
-        <Stack />
-        <Services />
-        <Experience />
-        <Work />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
+    <div className="relative min-h-screen">
+      <CursorGlow />
+      <div className="relative z-10">
+        <Navbar />
+        <main>
+          <Hero />
+          <Reveal>
+            <Stack />
+          </Reveal>
+          <Services />
+          <Experience />
+          <Work />
+          <Testimonials />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
     </div>
   );
 }

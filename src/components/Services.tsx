@@ -1,4 +1,5 @@
 import { Workflow, Bot, Plug, Database, Mail, Gauge } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const services = [
   {
@@ -36,20 +37,21 @@ const services = [
 export function Services() {
   return (
     <section id="services" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
-      <SectionHeading eyebrow="Services" title="What I automate for you" />
+      <Reveal>
+        <SectionHeading eyebrow="Services" title="What I automate for you" />
+      </Reveal>
 
       <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {services.map((s) => (
-          <div
-            key={s.title}
-            className="card-elevated group rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
-          >
-            <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-secondary text-primary transition-colors group-hover:border-primary/40">
-              <s.icon className="size-6" />
+        {services.map((s, i) => (
+          <Reveal key={s.title} delay={i * 80}>
+            <div className="card-elevated group h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 motion-safe:active:scale-[0.98]">
+              <div className="flex size-12 items-center justify-center rounded-xl border border-border bg-secondary text-primary transition-colors group-hover:border-primary/40">
+                <s.icon className="size-6" />
+              </div>
+              <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
             </div>
-            <h3 className="mt-5 text-lg font-semibold">{s.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
