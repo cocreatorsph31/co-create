@@ -62,7 +62,7 @@ function ContactRow({
   href?: string;
 }) {
   const content = (
-    <div className="flex items-center gap-4 rounded-2xl border border-border bg-secondary/50 p-4 transition-colors hover:border-primary/40">
+    <div className="flex items-center gap-4 rounded-2xl border border-border bg-secondary/50 p-4 transition-all duration-300 hover:border-primary/40 motion-safe:active:scale-[0.98]">
       <div className="flex size-11 items-center justify-center rounded-xl bg-secondary text-primary">
         <Icon className="size-5" />
       </div>
