@@ -230,7 +230,7 @@
   margin-top: -260px;
   border-radius: 9999px;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background: radial-gradient(
     circle,
     oklch(var(--glow-color) / 0.28),
