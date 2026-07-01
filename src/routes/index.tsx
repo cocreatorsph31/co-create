@@ -29,6 +29,7 @@ function Index() {
           <Services />
           <Experience />
           <Work />
+          <Portfolio />
           <Testimonials />
           <Contact />
         </main>
