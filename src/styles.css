@@ -242,11 +242,127 @@
   transform: translate3d(-9999px, -9999px, 0);
 }
 
+/* ---- Animated gradient logo ---- */
+@keyframes logo-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.logo-gradient {
+  background-image: linear-gradient(
+    100deg,
+    oklch(0.72 0.16 162),
+    oklch(0.78 0.14 180),
+    oklch(0.8 0.13 200),
+    oklch(0.95 0.02 200),
+    oklch(0.78 0.14 180),
+    oklch(0.72 0.16 162)
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: logo-gradient-flow 6s linear infinite;
+  transition: filter 0.4s ease;
+}
+
+.logo-glow:hover .logo-gradient {
+  filter: drop-shadow(0 0 10px oklch(0.8 0.16 170 / 0.55));
+}
+
+/* ---- Marquee (Tools & Platforms) ---- */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 8%,
+    black 92%,
+    transparent
+  );
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.75rem;
+  will-change: transform;
+  animation: marquee-left var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee-track[data-direction="right"] {
+  animation-name: marquee-right;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ---- Lightbox open animation ---- */
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lightbox-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-overlay {
+  animation: lightbox-overlay-in 0.3s ease forwards;
+}
+
+.lightbox-panel {
+  animation: lightbox-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .logo-gradient,
+  .marquee-track {
+    animation: none;
+  }
+  .logo-gradient {
+    background-position: 0% 50%;
   }
   html {
     scroll-behavior: auto;

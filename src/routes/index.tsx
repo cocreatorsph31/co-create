@@ -5,6 +5,7 @@ import { Stack } from "@/components/Stack";
 import { Services } from "@/components/Services";
 import { Experience } from "@/components/Experience";
 import { Work } from "@/components/Work";
+import { Portfolio } from "@/components/Portfolio";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact, Footer } from "@/components/Contact";
 import { CursorGlow } from "@/components/CursorGlow";
@@ -28,6 +29,7 @@ function Index() {
           <Services />
           <Experience />
           <Work />
+          <Portfolio />
           <Testimonials />
           <Contact />
         </main>

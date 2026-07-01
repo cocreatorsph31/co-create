@@ -1,11 +1,9 @@
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`font-display text-lg font-bold tracking-tight text-foreground ${className}`}
+      className={`logo-glow font-display text-lg font-bold tracking-tight ${className}`}
     >
-      Co
-      <span className="text-gradient">·</span>
-      Create
+      <span className="logo-gradient">Co·Create</span>
       <span className="ml-0.5 inline-block h-1.5 w-1.5 rounded-full bg-primary align-middle shadow-glow" />
     </span>
   );
