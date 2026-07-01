@@ -1,4 +1,5 @@
 import { SectionHeading } from "./Services";
+import { Reveal } from "./Reveal";
 
 const experience = [
   {
