@@ -1,5 +1,6 @@
 import { Quote } from "lucide-react";
 import { SectionHeading } from "./Services";
+import { Reveal } from "./Reveal";
 
 const testimonials = [
   {
