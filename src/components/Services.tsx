@@ -1,4 +1,5 @@
 import { Workflow, Bot, Plug, Database, Mail, Gauge } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const services = [
   {
