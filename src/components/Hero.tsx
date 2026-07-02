@@ -1,56 +1,90 @@
-import { ArrowRight, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroBg from "@/assets/hero-bg.jpg";
+
+const FULL = "Co·Create";
 
 export function Hero() {
+  const [count, setCount] = useState(0);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    const reduce =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce) {
+      setCount(FULL.length);
+      setDone(true);
+      return;
+    }
+
+    let i = 0;
+    const id = window.setInterval(() => {
+      i += 1;
+      setCount(i);
+      if (i >= FULL.length) {
+        window.clearInterval(id);
+        window.setTimeout(() => setDone(true), 300);
+      }
+    }, 140);
+
+    return () => window.clearInterval(id);
+  }, []);
+
+  const typed = FULL.slice(0, count);
+
   return (
-    <section id="top" className="relative overflow-hidden pt-32 pb-20 md:pt-44 md:pb-28">
-      <img
-        src={heroBg}
-        alt=""
-        aria-hidden
-        width={1536}
-        height={1024}
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25"
-      />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
+    <section
+      id="top"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 text-center"
+    >
       <div className="bg-glow pointer-events-none absolute inset-0" />
 
-      <div className="relative mx-auto max-w-6xl px-6">
-        <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/60 px-4 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-          Available for automation projects
-        </div>
-
-        <h1 className="mt-6 max-w-3xl text-4xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">
-          Workflow & AI automation that makes your business{" "}
-          <span className="text-gradient">run itself.</span>
+      <div className="relative">
+        <h1 className="font-display text-5xl font-bold tracking-tight sm:text-7xl md:text-8xl">
+          <span className="logo-gradient">{typed}</span>
+          {!done && (
+            <span
+              aria-hidden
+              className="typing-cursor ml-1 inline-block h-[0.82em] w-[4px] translate-y-[0.08em] rounded-sm bg-primary align-middle"
+            />
+          )}
         </h1>
 
-        <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          I design smart automation systems with Zapier, Make, and n8n — connecting your
-          tools, eliminating repetitive work, and helping teams scale faster.
+        <p
+          className={`mx-auto mt-8 max-w-xl text-lg text-muted-foreground transition-all duration-700 ease-out sm:text-2xl ${
+            done ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
+        >
+          We are created to create
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-4">
+        <div
+          className={`mt-10 flex flex-wrap items-center justify-center gap-4 transition-all delay-150 duration-700 ease-out ${
+            done ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+          }`}
+        >
           <Button asChild size="lg">
-            <a href="#contact">
-              Start automating <ArrowRight />
+            <a href="#portfolio">
+              Explore my work <ArrowRight />
             </a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <a href="#work">View projects</a>
+            <a href="#about">Learn more</a>
           </Button>
         </div>
-
-        <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <MapPin className="size-4 text-primary" /> Manila, Philippines
-          </span>
-          <span>Zapier Certified Expert</span>
-          <span>Make Advanced Certified</span>
-        </div>
       </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to about"
+        className={`absolute bottom-10 text-muted-foreground transition-all duration-700 hover:text-foreground motion-safe:animate-bounce ${
+          done ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        <ChevronDown className="size-6" />
+      </a>
     </section>
   );
 }
