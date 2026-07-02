@@ -53,7 +53,7 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
             className="p-2 text-foreground transition-transform motion-safe:active:scale-90"
