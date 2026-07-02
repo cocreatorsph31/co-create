@@ -93,7 +93,7 @@ export function Stack() {
   // Row 1 → Left to Right, Row 2 → Right to Left, Row 3 → Left to Right.
   const directions: Array<"left" | "right"> = ["right", "left", "right"];
   return (
-    <section className="border-y border-border py-8">
+    <section id="tools" className="scroll-mt-24 py-14 md:py-20">
       <div className="mx-auto max-w-6xl px-6">
         <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           Tools & platforms I build with
