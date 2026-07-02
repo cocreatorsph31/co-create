@@ -351,6 +351,24 @@
   animation: lightbox-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ---- Typing cursor (Hero logo) ---- */
+@keyframes typing-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.typing-cursor {
+  animation: typing-blink 1s step-end infinite;
+}
+
+
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
