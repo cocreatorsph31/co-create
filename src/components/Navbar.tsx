@@ -66,7 +66,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border/60 bg-background/95 px-6 py-4 backdrop-blur-xl md:hidden">
+        <div className="bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col gap-4">
             {links.map((l) => (
               <a
