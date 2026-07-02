@@ -27,7 +27,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="scroll-mt-24 border-y border-border bg-card/30 py-20 md:py-28"
+      className="scroll-mt-24 bg-card/30 py-20 md:py-28"
     >
       <div className="mx-auto max-w-6xl px-6">
         <Reveal>

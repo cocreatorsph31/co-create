@@ -5,12 +5,12 @@ import { ThemeToggle } from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
 
 const links = [
+  { label: "About", href: "#about" },
+  { label: "Portfolio", href: "#portfolio" },
+  { label: "Tools & Platforms", href: "#tools" },
   { label: "Services", href: "#services" },
   { label: "Experience", href: "#experience" },
   { label: "Work", href: "#work" },
-  { label: "Portfolio", href: "#portfolio" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -37,7 +37,7 @@ export function Navbar() {
           <Logo />
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -53,7 +53,7 @@ export function Navbar() {
           </Button>
         </div>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
             className="p-2 text-foreground transition-transform motion-safe:active:scale-90"
@@ -66,7 +66,7 @@ export function Navbar() {
       </nav>
 
       {open && (
-        <div className="border-t border-border/60 bg-background/95 px-6 py-4 backdrop-blur-xl md:hidden">
+        <div className="bg-background/95 px-6 py-4 backdrop-blur-xl lg:hidden">
           <div className="flex flex-col gap-4">
             {links.map((l) => (
               <a
