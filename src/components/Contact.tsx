@@ -21,7 +21,7 @@ export function Contact() {
               Tell me about the repetitive tasks eating your team's time. I'll map out an
               automation plan that saves hours and scales with you.
             </p>
-            <div class="mt-8 flex flex-wrap gap-4">
+            <div className="mt-8 flex flex-wrap gap-4">
               <BookingButton size="lg" />
               <Button asChild variant="outline" size="lg">
                 <a href="mailto:cocreatorsph@gmail.com">
