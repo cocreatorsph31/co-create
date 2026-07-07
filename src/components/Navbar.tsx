@@ -49,7 +49,7 @@ export function Navbar() {
           ))}
           <ThemeToggle />
           <Button asChild variant="default" size="sm">
-            <a href="#contact">Let's Talk</a>
+            <a href="#booking">Book a Call</a>
           </Button>
         </div>
 
@@ -79,8 +79,8 @@ export function Navbar() {
               </a>
             ))}
             <Button asChild variant="default" size="sm" className="w-fit">
-              <a href="#contact" onClick={() => setOpen(false)}>
-                Let's Talk
+              <a href="#booking" onClick={() => setOpen(false)}>
+                Book a Call
               </a>
             </Button>
           </div>
