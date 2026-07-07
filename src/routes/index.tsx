@@ -8,6 +8,7 @@ import { Experience } from "@/components/Experience";
 import { Work } from "@/components/Work";
 import { Portfolio } from "@/components/Portfolio";
 import { Testimonials } from "@/components/Testimonials";
+import { Booking } from "@/components/Booking";
 import { Contact, Footer } from "@/components/Contact";
 import { CursorGlow } from "@/components/CursorGlow";
 import { Reveal } from "@/components/Reveal";
@@ -33,6 +34,7 @@ function Index() {
           <Experience />
           <Work />
           <Testimonials />
+          <Booking />
           <Contact />
         </main>
         <Footer />
