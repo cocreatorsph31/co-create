@@ -1,7 +1,7 @@
 import { ArrowRight, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "./Reveal";
-import heroBg from "@/assets/hero-bg.jpg";
+import hannah from "@/assets/hannah.png.asset.json";
 
 const highlights = [
   "Workflow Automation",
@@ -71,24 +71,22 @@ export function About() {
         </Reveal>
 
         <Reveal delay={120}>
-          <div className="card-elevated relative overflow-hidden rounded-3xl border border-border">
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="bg-glow pointer-events-none absolute inset-0 scale-90" />
             <img
-              src={heroBg}
-              alt="Co-Create automation systems"
-              width={1536}
-              height={1024}
+              src={hannah.url}
+              alt="Hannah — Workflow & AI Automation Specialist"
+              width={1920}
+              height={1920}
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="relative w-full drop-shadow-2xl"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-6">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-                <span className="inline-flex items-center gap-2">
-                  <MapPin className="size-4 text-primary" /> Manila, Philippines
-                </span>
-                <span>Zapier Certified Expert</span>
-                <span>Make Advanced Certified</span>
-              </div>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="size-4 text-primary" /> Manila, Philippines
+              </span>
+              <span>Zapier Certified Expert</span>
+              <span>Make Advanced Certified</span>
             </div>
           </div>
         </Reveal>
