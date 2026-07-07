@@ -9,6 +9,11 @@ import {
   DollarSign,
   Boxes,
   Workflow,
+  Bot,
+  Cloud,
+  FileSpreadsheet,
+  Video,
+  Target,
   CheckCircle2,
   Circle,
   ArrowUpRight,
@@ -16,14 +21,17 @@ import {
 import { SectionHeading } from "./Services";
 import { Reveal } from "./Reveal";
 import xeroAsana from "@/assets/portfolio/xero-asana-make.jpg";
+import contentRepurposing from "@/assets/portfolio/content-repurposing.jpg";
 
 type CaseStudy = {
   meta: { icon: React.ElementType; label: string; value: string }[];
   overview: string[];
+  objectives?: string[];
   workflow: { title: string; body: string }[];
-  focus: string;
-  progressDone: string[];
-  progressUpcoming: string[];
+  deliverable?: string;
+  focus?: string;
+  progressDone?: string[];
+  progressUpcoming?: string[];
   technologies: string[];
 };
 
@@ -38,6 +46,84 @@ type Project = {
 };
 
 const projects: Project[] = [
+  {
+    title: "Content Repurposing Automation using Zapier & Make",
+    description:
+      "Turns a single uploaded audio or video file into blog articles and social posts with AI, logging, filters and routing.",
+    tags: ["Zapier", "Make.com", "OpenAI", "AI"],
+    image: contentRepurposing,
+    width: 1600,
+    height: 1008,
+    caseStudy: {
+      meta: [
+        { icon: Workflow, label: "Category", value: "Workflow Automation" },
+        { icon: Boxes, label: "Platforms", value: "Zapier · Make.com" },
+        { icon: Bot, label: "AI Model", value: "OpenAI" },
+        { icon: Cloud, label: "Source", value: "Google Drive / OneDrive" },
+        { icon: FileSpreadsheet, label: "Logging", value: "Google Sheets / Excel" },
+        { icon: Video, label: "Deliverable", value: "Loom Walkthrough" },
+      ],
+      overview: [
+        "This automation streamlines content repurposing by automatically converting uploaded audio or video files into multiple content formats for different platforms.",
+        "The workflow demonstrates advanced automation using both Zapier and Make while integrating AI-powered content generation and social media preparation.",
+      ],
+      objectives: [
+        "Monitor a Google Drive or Microsoft OneDrive folder for newly uploaded audio or video files.",
+        "Automatically trigger the workflow when a new file is detected.",
+        "Generate a transcript from the uploaded media.",
+        "Use AI (OpenAI) to create two different blog articles, plus an Instagram post and a LinkedIn post for each article.",
+        "Log every automation step into a Google Sheet or Microsoft Excel spreadsheet.",
+        "Include at least one Filter step to control the workflow based on chosen conditions.",
+        "Include at least one Path/Router that directs the workflow depending on specific criteria before publishing.",
+      ],
+      workflow: [
+        {
+          title: "Step 1 — Trigger",
+          body: "Detect when a new audio or video file is uploaded to Google Drive or Microsoft OneDrive.",
+        },
+        {
+          title: "Step 2 — Generate Transcript",
+          body: "Convert the uploaded media into text using an AI transcription service.",
+        },
+        {
+          title: "Step 3 — AI Content Generation",
+          body: "Generate Blog Article #1 and Blog Article #2 using OpenAI or an equivalent AI model.",
+        },
+        {
+          title: "Step 4 — Social Media Content",
+          body: "For each generated blog article, create an Instagram caption and a LinkedIn post.",
+        },
+        {
+          title: "Step 5 — Logging",
+          body: "Record every completed step into Google Sheets or Microsoft Excel, including timestamp, file name, current step, processing status, and generated outputs.",
+        },
+        {
+          title: "Step 6 — Filter",
+          body: "Continue only when predefined conditions are met — for example, the transcript exceeds a minimum word count or a required keyword exists.",
+        },
+        {
+          title: "Step 7 — Path / Router",
+          body: "Route the workflow across multiple paths: if the generated content contains a specific keyword, continue to social media posts; otherwise stop or follow an alternate processing path.",
+        },
+      ],
+      deliverable:
+        "The project includes a Loom recording demonstrating the complete automation built in both Zapier and Make — showcasing the workflow from file upload through AI-powered content creation, logging, filtering, routing, and content preparation.",
+      technologies: [
+        "Zapier",
+        "Make.com",
+        "OpenAI",
+        "Google Drive",
+        "Microsoft OneDrive",
+        "Google Sheets",
+        "Microsoft Excel",
+        "Instagram",
+        "LinkedIn",
+        "Automation",
+        "AI",
+        "Workflow Integration",
+      ],
+    },
+  },
   {
     title: "Trial Project: Automating Xero Report Delivery to Asana",
     description:
@@ -124,43 +210,26 @@ export function Portfolio() {
         <SectionHeading eyebrow="Portfolio" title="Project gallery" />
       </Reveal>
 
-      <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+      <div className="mt-12 grid gap-8 sm:grid-cols-2">
         {projects.map((p, i) => (
           <Reveal key={p.title} delay={i * 80}>
             <button
               type="button"
               onClick={() => setOpenIndex(i)}
-              className="card-elevated group block w-full overflow-hidden rounded-2xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow motion-safe:active:scale-[0.99]"
+              aria-label={`View ${p.title} case study`}
+              className="card-elevated group relative block w-full overflow-hidden rounded-2xl border border-border bg-card text-left transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-glow motion-safe:active:scale-[0.99]"
             >
-              <div className="relative overflow-hidden">
-                <img
-                  src={p.image}
-                  alt={p.title}
-                  loading="lazy"
-                  width={p.width}
-                  height={p.height}
-                  className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-105"
-                />
-                <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-background/70 px-3 py-1 text-xs font-medium text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
-                  <ZoomIn className="size-3.5" /> View case study
-                </span>
-              </div>
-              <div className="p-6">
-                <h3 className="text-lg font-semibold leading-snug">{p.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {p.description}
-                </p>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="rounded-full border border-primary/30 bg-primary/10 px-2.5 py-0.5 text-xs font-medium text-primary"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <img
+                src={p.image}
+                alt={p.title}
+                loading="lazy"
+                width={p.width}
+                height={p.height}
+                className="h-auto w-full transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+              <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-background/70 px-3 py-1 text-xs font-medium text-foreground opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+                <ZoomIn className="size-3.5" /> View case study
+              </span>
             </button>
           </Reveal>
         ))}
@@ -301,6 +370,23 @@ function Lightbox({
               </div>
             </div>
 
+            {/* Objectives */}
+            {cs.objectives && (
+              <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                <h3 className="flex items-center gap-2 text-lg font-semibold">
+                  <Target className="size-5 text-primary" /> Project Objectives
+                </h3>
+                <ul className="mt-4 space-y-3">
+                  {cs.objectives.map((o, i) => (
+                    <li key={i} className="flex items-start gap-3 text-sm leading-relaxed">
+                      <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
+                      <span className="text-muted-foreground">{o}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Workflow */}
             <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
               <h3 className="flex items-center gap-2 text-lg font-semibold">
@@ -323,42 +409,59 @@ function Lightbox({
               </div>
             </div>
 
-            {/* Current focus + progress */}
-            <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-              <h3 className="text-lg font-semibold">Current Focus</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cs.focus}</p>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-primary">
-                    <span className="inline-block size-2 rounded-full bg-primary" /> Current Progress
-                  </div>
-                  <ul className="mt-3 space-y-2">
-                    {cs.progressDone.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-sm">
-                        <CheckCircle2 className="size-4 text-primary" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="rounded-xl border border-border bg-secondary/40 p-4">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                    <span className="inline-block size-2 rounded-full bg-muted-foreground/50" />{" "}
-                    Upcoming
-                  </div>
-                  <ul className="mt-3 space-y-2">
-                    {cs.progressUpcoming.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-center gap-2 text-sm text-muted-foreground"
-                      >
-                        <Circle className="size-4" /> {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+            {/* Deliverable */}
+            {cs.deliverable && (
+              <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                <h3 className="flex items-center gap-2 text-lg font-semibold">
+                  <Video className="size-5 text-primary" /> Deliverable
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {cs.deliverable}
+                </p>
               </div>
-            </div>
+            )}
+
+            {/* Current focus + progress */}
+            {cs.focus && (
+              <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                <h3 className="text-lg font-semibold">Current Focus</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{cs.focus}</p>
+
+                {(cs.progressDone || cs.progressUpcoming) && (
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                        <span className="inline-block size-2 rounded-full bg-primary" /> Current
+                        Progress
+                      </div>
+                      <ul className="mt-3 space-y-2">
+                        {(cs.progressDone ?? []).map((item) => (
+                          <li key={item} className="flex items-center gap-2 text-sm">
+                            <CheckCircle2 className="size-4 text-primary" /> {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="rounded-xl border border-border bg-secondary/40 p-4">
+                      <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                        <span className="inline-block size-2 rounded-full bg-muted-foreground/50" />{" "}
+                        Upcoming
+                      </div>
+                      <ul className="mt-3 space-y-2">
+                        {(cs.progressUpcoming ?? []).map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-center gap-2 text-sm text-muted-foreground"
+                          >
+                            <Circle className="size-4" /> {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Technologies */}
             <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
