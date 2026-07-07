@@ -2,6 +2,7 @@ import { Mail, Phone, MapPin, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./Logo";
 import { Reveal } from "./Reveal";
+import { BookingButton } from "./Calendly";
 
 export function Contact() {
   return (
@@ -20,8 +21,9 @@ export function Contact() {
               Tell me about the repetitive tasks eating your team's time. I'll map out an
               automation plan that saves hours and scales with you.
             </p>
-            <div className="mt-8">
-              <Button asChild size="lg">
+            <div class="mt-8 flex flex-wrap gap-4">
+              <BookingButton size="lg" />
+              <Button asChild variant="outline" size="lg">
                 <a href="mailto:cocreatorsph@gmail.com">
                   Send a message <ArrowRight />
                 </a>
