@@ -1,44 +1,85 @@
-import { useCallback, useEffect, useState } from "react";
-import { X, CalendarCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { CalendarCheck } from "lucide-react";
 import { Button, type buttonVariants } from "@/components/ui/button";
-import { useTheme } from "./ThemeProvider";
 import type { VariantProps } from "class-variance-authority";
 
-/**
- * Calendly scheduling link.
- * 👉 Replace this with your personal Calendly URL, e.g.
- *    "https://calendly.com/your-name/30min"
- */
-export const CALENDLY_URL = "https://calendly.com/cocreatorsph/consultation";
+export const CALENDLY_URL = "https://calendly.com/cocreatorsph/30-minutes-meeting";
 
-function buildEmbedUrl(url: string, theme: "light" | "dark") {
-  const u = new URL(url);
-  u.searchParams.set("hide_gdpr_banner", "1");
-  u.searchParams.set("hide_landing_page_details", "1");
-  u.searchParams.set("primary_color", "22c55e");
-  if (theme === "dark") {
-    u.searchParams.set("background_color", "0b0f0d");
-    u.searchParams.set("text_color", "e8faef");
-  } else {
-    u.searchParams.set("background_color", "ffffff");
-    u.searchParams.set("text_color", "1a2b22");
+const CALENDLY_WIDGET_CSS = "https://assets.calendly.com/assets/external/widget.css";
+const CALENDLY_WIDGET_JS = "https://assets.calendly.com/assets/external/widget.js";
+const CALENDLY_CSS_ID = "calendly-widget-css";
+const CALENDLY_SCRIPT_ID = "calendly-widget-js";
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initInlineWidget: (options: { url: string; parentElement: HTMLElement }) => void;
+    };
   }
-  return u.toString();
 }
 
-/** Full-width inline Calendly embed used inside a page section. */
-export function CalendlyInline() {
-  const { theme } = useTheme();
-  return (
-    <div className="card-elevated overflow-hidden rounded-3xl border border-border bg-card">
-      <iframe
-        title="Schedule a meeting with Co-Create"
-        src={buildEmbedUrl(CALENDLY_URL, theme)}
-        className="h-[70vh] min-h-[560px] w-full"
-        loading="lazy"
-      />
-    </div>
-  );
+let calendlyScriptPromise: Promise<void> | null = null;
+
+function loadCalendlyCss() {
+  if (typeof document === "undefined" || document.getElementById(CALENDLY_CSS_ID)) {
+    return;
+  }
+
+  const link = document.createElement("link");
+  link.id = CALENDLY_CSS_ID;
+  link.rel = "stylesheet";
+  link.href = CALENDLY_WIDGET_CSS;
+  document.head.appendChild(link);
+}
+
+function loadCalendlyScript() {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return Promise.reject(new Error("Calendly is only available in the browser."));
+  }
+
+  loadCalendlyCss();
+
+  if (window.Calendly?.initInlineWidget) {
+    return Promise.resolve();
+  }
+
+  if (calendlyScriptPromise) {
+    return calendlyScriptPromise;
+  }
+
+  calendlyScriptPromise = new Promise((resolve, reject) => {
+    document.getElementById(CALENDLY_SCRIPT_ID)?.remove();
+
+    const script = document.createElement("script");
+    script.id = CALENDLY_SCRIPT_ID;
+    script.src = CALENDLY_WIDGET_JS;
+    script.async = true;
+    script.addEventListener(
+      "load",
+      () => {
+        if (window.Calendly?.initInlineWidget) {
+          resolve();
+          return;
+        }
+
+        calendlyScriptPromise = null;
+        reject(new Error("Calendly loaded without the inline widget."));
+      },
+      { once: true },
+    );
+    script.addEventListener(
+      "error",
+      () => {
+        calendlyScriptPromise = null;
+        script.remove();
+        reject(new Error("Calendly could not be loaded."));
+      },
+      { once: true },
+    );
+    document.body.appendChild(script);
+  });
+
+  return calendlyScriptPromise;
 }
 
 type BookingButtonProps = VariantProps<typeof buttonVariants> & {
@@ -46,77 +87,73 @@ type BookingButtonProps = VariantProps<typeof buttonVariants> & {
   label?: string;
 };
 
-/** CTA button that opens the Calendly scheduler in a responsive modal. */
+/** CTA button that takes visitors to the on-page Calendly scheduler. */
 export function BookingButton({
   variant = "default",
   size = "lg",
   className,
-  label = "Book a Free Consultation",
+  label = "Book a Meeting",
 }: BookingButtonProps) {
-  const [open, setOpen] = useState(false);
-  const { theme } = useTheme();
+  return (
+    <div className="inline-flex flex-col items-start gap-2">
+      <Button asChild variant={variant} size={size} className={className}>
+        <a href="#booking">
+          <CalendarCheck /> {label}
+        </a>
+      </Button>
+    </div>
+  );
+}
 
-  const close = useCallback(() => setOpen(false), []);
+export function CalendlyInlineWidget({ className = "" }: { className?: string }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    document.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    let mounted = true;
+
+    loadCalendlyScript()
+      .then(() => {
+        if (!mounted || !containerRef.current) return;
+
+        containerRef.current.innerHTML = "";
+        window.Calendly?.initInlineWidget({
+          url: CALENDLY_URL,
+          parentElement: containerRef.current,
+        });
+        setLoading(false);
+      })
+      .catch(() => {
+        if (!mounted) return;
+        setError("Sorry, the scheduler could not load right now. Please try again in a moment.");
+        setLoading(false);
+      });
+
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
+      mounted = false;
+      if (containerRef.current) {
+        containerRef.current.innerHTML = "";
+      }
     };
-  }, [open, close]);
+  }, []);
 
   return (
-    <>
-      <Button
-        type="button"
-        variant={variant}
-        size={size}
-        className={className}
-        onClick={() => setOpen(true)}
-      >
-        <CalendarCheck /> {label}
-      </Button>
-
-      {open && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 p-3 backdrop-blur-md sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Schedule a meeting"
-          onClick={close}
-        >
-          <div
-            className="lightbox-panel relative flex h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between border-b border-border/60 px-5 py-3">
-              <span className="flex items-center gap-2 text-sm font-semibold">
-                <CalendarCheck className="size-4 text-primary" /> Book a Free Consultation
-              </span>
-              <button
-                type="button"
-                onClick={close}
-                aria-label="Close"
-                className="flex size-9 items-center justify-center rounded-full border border-border text-foreground transition-all hover:border-primary/50 hover:text-primary motion-safe:active:scale-90"
-              >
-                <X className="size-4.5" />
-              </button>
-            </div>
-            <iframe
-              title="Schedule a meeting with Co-Create"
-              src={buildEmbedUrl(CALENDLY_URL, theme)}
-              className="w-full flex-1"
-            />
-          </div>
+    <div className={className}>
+      {loading && (
+        <div className="flex min-h-[620px] items-center justify-center bg-background/45 px-6 text-center text-sm text-muted-foreground">
+          Loading scheduler...
         </div>
       )}
-    </>
+      {error && (
+        <div className="flex min-h-[420px] items-center justify-center bg-background/45 px-6 text-center text-sm text-muted-foreground">
+          {error}
+        </div>
+      )}
+      <div
+        ref={containerRef}
+        className={loading || error ? "hidden" : "min-h-[720px] w-full"}
+      />
+    </div>
   );
 }

@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { Button } from "@/components/ui/button";
 
@@ -34,7 +33,9 @@ export function Navbar() {
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a href="#top" aria-label="Co-Create home">
-          <Logo />
+          <span className="logo-glow font-display text-lg font-bold tracking-tight">
+            <span className="logo-gradient">Co•Create</span>
+          </span>
         </a>
 
         <div className="hidden items-center gap-6 lg:flex">

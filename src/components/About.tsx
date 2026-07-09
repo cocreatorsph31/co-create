@@ -1,7 +1,7 @@
 import { ArrowRight, MapPin, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "./Reveal";
-import hannah from "@/assets/hannah.png.asset.json";
+import hannahPortrait from "@/assets/hannah.png";
 
 const highlights = [
   "Workflow Automation",
@@ -72,14 +72,13 @@ export function About() {
 
         <Reveal delay={120}>
           <div className="relative mx-auto w-full max-w-md">
-            <div className="bg-glow pointer-events-none absolute inset-0 scale-90" />
             <img
-              src={hannah.url}
+              src={hannahPortrait}
               alt="Hannah — Workflow & AI Automation Specialist"
-              width={1920}
-              height={1920}
+              width={2048}
+              height={2048}
               loading="lazy"
-              className="relative w-full drop-shadow-2xl"
+              className="relative h-auto w-full object-contain drop-shadow-2xl"
             />
             <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2">
