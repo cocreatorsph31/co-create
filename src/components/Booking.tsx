@@ -1,6 +1,6 @@
 import { CalendarClock, CheckCircle2 } from "lucide-react";
 import { Reveal } from "./Reveal";
-import { CalendlyInlineWidget } from "./Calendly";
+import { BookingButton } from "./Calendly";
 
 const expectations = [
   "A discussion about your current workflow and business challenges.",
@@ -75,10 +75,8 @@ export function Booking() {
         </div>
       </Reveal>
 
-      <Reveal delay={120} className="mt-6">
-        <div className="card-elevated overflow-hidden rounded-3xl border border-border bg-card shadow-2xl">
-          <CalendlyInlineWidget />
-        </div>
+      <Reveal delay={120} className="mt-6 flex justify-center">
+        <BookingButton size="lg" />
       </Reveal>
     </section>
   );
